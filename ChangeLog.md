@@ -2,7 +2,7 @@
 All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
-
+- FIX : Angebots- und Versions-ID aus dem Objekt bzw. per GETPOSTINT statt $_REQUEST (Warnung beim Öffnen per ref, DOLIBARR-610) - *01/12/2026*
 
 
 ## Release 2.7

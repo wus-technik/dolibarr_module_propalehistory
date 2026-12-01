@@ -236,7 +236,7 @@
 			global $db, $user,$langs;
 
 			$versionPropale = new TPropaleHist;
-			$versionPropale->load($PDOdb, $_REQUEST['idVersion']);
+			$versionPropale->load($PDOdb, GETPOSTINT('idVersion'));
 
 			$propale = $versionPropale->getObject();
 
@@ -327,7 +327,7 @@
 			$object->fetch($object->id); //reload for generatePDF
 			self::generatePDF($object);
 
-			header('Location: '.$_SERVER['PHP_SELF'].'?id='.$_REQUEST['id'].'&mesg='.$langs->transnoentities('HistoryVersionSuccessfullRestored'));
+			header('Location: '.$_SERVER['PHP_SELF'].'?id='.((int) $object->id).'&mesg='.$langs->transnoentities('HistoryVersionSuccessfullRestored'));
 
             /* TODO J'ai essayé de rajouter un exit ici, ce qui serait complètement logique, mais ça a tout cassé...
              * Visiblement, le module est conçu pour que le script continue de s'exécuter. Dont acte, mais entre ça, les
@@ -489,7 +489,7 @@
                         }
                     }
 
-					if(isset($_REQUEST['idVersion']) && $_REQUEST['idVersion'] == $row->rowid){
+					if (GETPOSTINT('idVersion') > 0 && GETPOSTINT('idVersion') == $row->rowid) {
 						$selected = 'selected="selected"';
                         $versionNumCurrent = $versionNumRow;
                         $versionNumSelected = $versionNumRow;

@@ -38,7 +38,7 @@ class ActionsPropalehistory extends \propalehistory\RetroCompatCommonHookActions
 						<script type="text/javascript">
 							$(document).ready(function() {
 
-								$('div.tabsAction').html('<?php echo '<div class="inline-block divButAction"><a id="returnCurrent" href="'.$_SERVER['PHP_SELF'].'?id='.$_REQUEST['id'].'&token='.$newToken.'">'.$langs->trans('ReturnInitialVersion').'</a> <a id="butRestaurer" class="butAction" href="'.$url.'?id='.$_REQUEST['id'].'&actionATM=restaurer&idVersion='.$_REQUEST['idVersion'].'&token='.$newToken.'&versionNum='.$versionNumSelected.'">'.$langs->trans('Restaurer').'</a><a id="butSupprimer" class="butActionDelete" href="'.$url.'?id='.$_REQUEST['id'].'&actionATM=supprimer&idVersion='.$_REQUEST['idVersion'].'">'.$langs->trans('Delete').'</a></div>'?>');
+								$('div.tabsAction').html('<?php echo '<div class="inline-block divButAction"><a id="returnCurrent" href="'.$_SERVER['PHP_SELF'].'?id='.((int) $object->id).'&token='.$newToken.'">'.$langs->trans('ReturnInitialVersion').'</a> <a id="butRestaurer" class="butAction" href="'.$url.'?id='.((int) $object->id).'&actionATM=restaurer&idVersion='.GETPOSTINT('idVersion').'&token='.$newToken.'&versionNum='.$versionNumSelected.'">'.$langs->trans('Restaurer').'</a><a id="butSupprimer" class="butActionDelete" href="'.$url.'?id='.((int) $object->id).'&actionATM=supprimer&idVersion='.GETPOSTINT('idVersion').'">'.$langs->trans('Delete').'</a></div>'?>');
 								$('#butRestaurer').insertAfter('#voir');
 								$('#butSupprimer').insertBefore('#voir');
 								$('#builddoc_form').hide();
@@ -48,7 +48,7 @@ class ActionsPropalehistory extends \propalehistory\RetroCompatCommonHookActions
 					<?php
 				} elseif ($actionATM == '' && $object->statut == 1) {
                     // TODO Pourquoi c'est ici et pas dans un addMoreActionsButtons ?
-					print '<div id="butNewVersion" class="inline-block divButAction"><a class="butAction" href="'.$_SERVER['PHP_SELF'].'?id='.$_REQUEST['id'].'&actionATM=createVersion&token='.$newToken.'">'.$langs->trans('PropaleHistoryArchiver').'</a></div>';
+					print '<div id="butNewVersion" class="inline-block divButAction"><a class="butAction" href="'.$_SERVER['PHP_SELF'].'?id='.((int) $object->id).'&actionATM=createVersion&token='.$newToken.'">'.$langs->trans('PropaleHistoryArchiver').'</a></div>';
 					?>
 						<script type="text/javascript">
 							$(document).ready(function() {
@@ -223,9 +223,10 @@ class ActionsPropalehistory extends \propalehistory\RetroCompatCommonHookActions
 		}
 
 		if($actionATM == 'viewVersion') {
+			$propalId = (int) $object->id;
 
 			$version = new TPropaleHist;
-			$version->load($ATMdb, $_REQUEST['idVersion']);
+			$version->load($ATMdb, GETPOSTINT('idVersion'));
 
 			$propal = $version->getObject();
 			//pre($propal,true);
@@ -240,7 +241,7 @@ class ActionsPropalehistory extends \propalehistory\RetroCompatCommonHookActions
 			}
 
 			//pre($object,true);
-			$object->id = $_REQUEST['id'];
+			$object->id = $propalId;
 			$object->db = $db;
 		} elseif($actionATM == 'createVersion') {
 			$result = TPropaleHist::archiverPropale($ATMdb, $object, (getDolGlobalInt('PROPALEHISTORY_ARCHIVE_WITH_DATE_NOW') ? dol_now() : ''));
@@ -272,12 +273,12 @@ class ActionsPropalehistory extends \propalehistory\RetroCompatCommonHookActions
 		} elseif($actionATM == 'supprimer') {
 
 			$version = new TPropaleHist;
-			$version->load($ATMdb, $_REQUEST['idVersion']);
+			$version->load($ATMdb, GETPOSTINT('idVersion'));
 			$version->delete($ATMdb);
 
 			?>
 				<script language="javascript">
-					document.location.href="<?php echo $_SERVER['PHP_SELF'] ?>?id=<?php echo $_REQUEST['id']?>&mesg=<?php echo $langs->transnoentities('HistoryVersionSuccessfullDelete') ?>";
+					document.location.href="<?php echo $_SERVER['PHP_SELF'] ?>?id=<?php echo (int) $object->id ?>&mesg=<?php echo $langs->transnoentities('HistoryVersionSuccessfullDelete') ?>";
 				</script>
 			<?php
 
